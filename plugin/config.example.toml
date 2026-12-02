@@ -1,0 +1,11 @@
+[plugin]
+enabled = true
+config_version = "1.0.0"
+
+[dream_memory]
+enabled = true
+hour = 3
+journal = true
+
+[memory_planning]
+engine = "opencode"

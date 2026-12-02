@@ -1,0 +1,3 @@
+surrealdb[embedded]==3.0.0
+msgpack>=1.0,<2
+fastembed==0.9.1

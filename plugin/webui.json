@@ -1,0 +1,426 @@
+{
+  "schema_version": 2,
+  "required_capabilities": [
+    "custom_pages"
+  ],
+  "workspace_title": "会话记忆网",
+  "pages": [
+    {
+      "id": "memory",
+      "title": "记忆链",
+      "icon": "database",
+      "mode": "custom",
+      "layout": "viewport",
+      "entry": "webui/memory.html",
+      "queries": {
+        "catalog": {
+          "api": "view_catalog",
+          "version": "1",
+          "parameters": {
+            "scope": {
+              "type": "string",
+              "required": false,
+              "max_length": 140
+            },
+            "search": {
+              "type": "string",
+              "required": false,
+              "max_length": 140
+            },
+            "offset": {
+              "type": "integer",
+              "required": false,
+              "minimum": 0,
+              "maximum": 1000000000
+            }
+          }
+        },
+        "archive": {
+          "api": "view_archive",
+          "version": "1",
+          "parameters": {
+            "scope": {
+              "type": "string",
+              "required": false,
+              "max_length": 140
+            },
+            "search": {
+              "type": "string",
+              "required": false,
+              "max_length": 140
+            },
+            "offset": {
+              "type": "integer",
+              "required": false,
+              "minimum": 0,
+              "maximum": 1000000000
+            }
+          }
+        },
+        "message": {
+          "api": "view_message",
+          "version": "1",
+          "parameters": {
+            "scope": {
+              "type": "string",
+              "required": false,
+              "max_length": 140
+            },
+            "uid": {
+              "type": "string",
+              "required": false,
+              "max_length": 140
+            },
+            "start": {
+              "type": "integer",
+              "required": false,
+              "minimum": 0,
+              "maximum": 1000000000
+            }
+          }
+        },
+        "events": {
+          "api": "session_events",
+          "version": "1",
+          "parameters": {
+            "scope": {
+              "type": "string",
+              "required": false,
+              "max_length": 140
+            },
+            "search": {
+              "type": "string",
+              "required": false,
+              "max_length": 140
+            },
+            "offset": {
+              "type": "integer",
+              "required": false,
+              "minimum": 0,
+              "maximum": 1000000000
+            },
+            "filter_by": {
+              "type": "string",
+              "required": false,
+              "max_length": 140
+            }
+          }
+        },
+        "tree": {
+          "api": "event_tree",
+          "version": "1",
+          "parameters": {
+            "scope": {
+              "type": "string",
+              "required": false,
+              "max_length": 140
+            },
+            "event": {
+              "type": "string",
+              "required": false,
+              "max_length": 140
+            },
+            "offset": {
+              "type": "integer",
+              "required": false,
+              "minimum": 0,
+              "maximum": 1000000000
+            }
+          }
+        },
+        "turn": {
+          "api": "turn_records",
+          "version": "1",
+          "parameters": {
+            "scope": {
+              "type": "string",
+              "required": false,
+              "max_length": 140
+            },
+            "turn": {
+              "type": "string",
+              "required": false,
+              "max_length": 140
+            },
+            "offset": {
+              "type": "integer",
+              "required": false,
+              "minimum": 0,
+              "maximum": 1000000000
+            }
+          }
+        },
+        "coverage": {
+          "api": "event_coverage",
+          "version": "1",
+          "parameters": {}
+        },
+        "overview": {
+          "api": "whole_graph",
+          "version": "1",
+          "parameters": {}
+        },
+        "songs": {
+          "api": "song_history",
+          "version": "1",
+          "parameters": {
+            "scope": {
+              "type": "string",
+              "required": false,
+              "max_length": 140
+            },
+            "search": {
+              "type": "string",
+              "required": false,
+              "max_length": 140
+            },
+            "offset": {
+              "type": "integer",
+              "required": false,
+              "minimum": 0,
+              "maximum": 1000000000
+            },
+            "filter_by": {
+              "type": "string",
+              "required": false,
+              "max_length": 140
+            }
+          }
+        },
+        "atlas": {
+          "api": "event_atlas",
+          "version": "1",
+          "parameters": {
+            "snapshot": {
+              "type": "string",
+              "required": false,
+              "max_length": 140
+            },
+            "offset": {
+              "type": "integer",
+              "required": false,
+              "minimum": 0,
+              "maximum": 1000000000
+            }
+          }
+        },
+        "preferences": {
+          "api": "read_view_settings",
+          "version": "1",
+          "parameters": {
+            "offset": {"type": "integer", "required": false, "minimum": 0, "maximum": 4096}
+          }
+        },
+        "informationSearch": {
+          "api": "information_search",
+          "version": "1",
+          "parameters": {
+              "announce": {
+                "type": "boolean",
+                "required": false
+              },
+            "query": {
+              "type": "string",
+              "required": true,
+              "max_length": 160
+            }
+          }
+        },
+        "inspectNode": {
+          "api": "inspect_memory_node",
+          "version": "1",
+          "parameters": {
+            "scope": {
+              "type": "string",
+              "required": true,
+              "max_length": 160
+            },
+            "node": {
+              "type": "string",
+              "required": true,
+              "max_length": 180
+            }
+          }
+        },
+        "nodeRevisions": {
+          "api": "memory_node_revisions",
+          "version": "1",
+          "parameters": {
+            "scope": {"type": "string", "required": true, "max_length": 160},
+            "node": {"type": "string", "required": true, "max_length": 180}
+          }
+        },
+        "informationSources": {
+          "api": "information_sources",
+          "version": "1",
+          "parameters": {
+            "fact": {
+              "type": "string",
+              "required": true,
+              "max_length": 160
+            }
+          }
+        },
+        "informationStatus": {
+          "api": "information_status",
+          "version": "1",
+          "parameters": {}
+        },
+        "latestDream": {
+          "api": "latest_memory_dream",
+          "version": "1",
+          "parameters": {}
+        },
+        "graphActivity": {
+          "api": "graph_activity",
+          "version": "1",
+          "parameters": {
+            "after": {
+              "type": "integer",
+              "required": false,
+              "minimum": -1
+            },
+            "epoch": {
+              "type": "string",
+              "required": false,
+              "max_length": 40
+            }
+          }
+        },
+        "atlasChanges": {
+          "api": "atlas_changes",
+          "version": "1",
+          "parameters": {
+            "snapshot": {
+              "type": "string",
+              "required": true,
+              "max_length": 64
+            }
+          }
+        }
+      },
+      "actions": {
+        "editGraph": {
+          "api": "edit_atlas_graph", "version": "1",
+          "parameters": {
+            "snapshot": {"type":"string","required":true,"max_length":64},
+            "request": {"type":"string","required":true,"max_length":36},
+            "operation": {"type":"string","required":true,"max_length":16},
+            "payload": {"type":"string","required":true,"max_length":64000}
+          }
+        },
+        "editNode": {
+          "api": "edit_memory_node",
+          "version": "1",
+          "parameters": {
+            "scope": {
+              "type": "string",
+              "required": true,
+              "max_length": 160
+            },
+            "node": {
+              "type": "string",
+              "required": true,
+              "max_length": 180
+            },
+            "version": {
+              "type": "string",
+              "required": true,
+              "max_length": 64
+            },
+            "reason": {
+              "type": "string",
+              "required": true,
+              "max_length": 320
+            },
+            "evidence": {
+              "type": "string",
+              "required": true,
+              "max_length": 600
+            },
+            "request_id": {
+              "type": "string",
+              "required": true,
+              "max_length": 160
+            },
+            "changes": {
+              "type": "string",
+              "required": true,
+              "max_length": 30000
+            }
+          }
+        },
+        "deleteNode": {
+          "api": "delete_memory_node",
+          "version": "1",
+          "parameters": {
+            "scope": {
+              "type": "string",
+              "required": true,
+              "max_length": 160
+            },
+            "node": {
+              "type": "string",
+              "required": true,
+              "max_length": 180
+            },
+            "version": {
+              "type": "string",
+              "required": true,
+              "max_length": 64
+            },
+            "reason": {
+              "type": "string",
+              "required": true,
+              "max_length": 320
+            },
+            "evidence": {
+              "type": "string",
+              "required": true,
+              "max_length": 600
+            },
+            "request_id": {
+              "type": "string",
+              "required": true,
+              "max_length": 160
+            },
+            "changes": {
+              "type": "string",
+              "required": false,
+              "max_length": 1600
+            }
+          }
+        },
+        "savePreferences": {
+          "api": "save_view_settings",
+          "version": "1",
+          "parameters": {
+            "changes": {
+              "type": "string",
+              "required": true,
+              "max_length": 10000
+            }
+          }
+        },
+        "resetPreferences": {
+          "api": "reset_view_settings",
+          "version": "1",
+          "parameters": {}
+        },
+        "runDream": {
+          "api": "run_memory_dream",
+          "version": "1",
+          "parameters": {
+            "scope": {"type":"string","required":false,"max_length":160},
+            "node": {"type":"string","required":false,"max_length":180},
+            "request_id": {
+              "type": "string",
+              "required": true,
+              "max_length": 32
+            }
+          }
+        }
+      }
+    }
+  ]
+}

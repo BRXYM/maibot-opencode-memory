@@ -1,0 +1,169 @@
+<style>
+*{box-sizing:border-box}html,body{margin:0;height:100%;background:#101720;color:#e3ecf3;font:14px "Segoe UI","Microsoft YaHei",sans-serif;color-scheme:dark}button,input,select{font:inherit}button,select{cursor:pointer}button{color:inherit;background:transparent;border:0}button:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid #68e0ca;outline-offset:2px}button:disabled{opacity:.4;cursor:default}.app{height:100dvh;min-height:374px;display:grid;grid-template-rows:auto minmax(0,1fr);background:#101720}.top{display:flex;align-items:center;gap:16px;border-bottom:1px solid #2b3946;padding:12px 18px;background:#14212b}.brand{display:flex;gap:9px;align-items:center;font-size:17px;font-weight:670;white-space:nowrap}.brand i{width:13px;height:13px;border-radius:4px;background:#72d9c1;transform:rotate(30deg);box-shadow:0 0 0 4px #203e40}.top select{margin-left:auto;max-width:32%;color:#dce7eb;border:1px solid #405360;background:#162630;border-radius:7px;padding:6px}.tool{border:1px solid #405360;border-radius:6px;padding:5px 9px;background:#192a35;font-size:12px}.workspace{display:grid;grid-template-columns:minmax(155px,21%) minmax(150px,1fr) minmax(178px,23%);min-height:0}.rail,.details{display:flex;flex-direction:column;min-height:0;padding:14px 12px;gap:10px;overflow:auto}.rail{border-right:1px solid #2c3a46}.details{border-left:1px solid #2c3a46;background:#111d27}.tabs{display:flex;border-radius:7px;padding:3px;background:#0a1219}.tabs button{flex:1;padding:6px 2px;font-size:12px;color:#a3b5c3;border-radius:5px}.tabs button[aria-selected=true]{background:#233c42;color:#a4f2df}.find{display:flex;gap:4px}.find input{min-width:0;width:100%;background:#0c151e;border:1px solid #344551;border-radius:6px;padding:7px;color:inherit}.list{display:flex;flex-direction:column;gap:4px}.row{text-align:left;width:100%;display:flex;align-items:center;justify-content:space-between;gap:7px;padding:8px;border-radius:6px;font-size:13px}.row:hover,.row.active{background:#203139}.row.active{color:#96ecd7}.row span:first-child{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.num,.muted{color:#99adbb;font-size:12px}.num{font-family:Consolas,monospace}.pager{display:flex;gap:6px;align-items:center;justify-content:space-between}.pane{position:relative;min-height:0;display:flex;flex-direction:column}.sub{padding:12px 15px;display:flex;align-items:center;gap:10px;justify-content:space-between;border-bottom:1px solid #293741}.sub strong{font-size:15px}.sub small{color:#99adbb;font:12px Consolas,monospace}.canvasbox{position:relative;flex:1;overflow:hidden;min-height:0;background:radial-gradient(ellipse at 50% 40%,#172c36 0%,#121e28 60%,#101922 100%)}canvas{width:100%;height:100%;display:block;touch-action:none}.overlay{position:absolute;inset:0;pointer-events:none}.tag{position:absolute;transform:translate(-50%,0);white-space:nowrap;background:#10232ccf;padding:2px 4px;border-radius:4px;color:#dae9ed;font-size:11px;max-width:120px;overflow:hidden;text-overflow:ellipsis}.legend{display:flex;gap:12px;flex-wrap:wrap;padding:8px 13px;border-top:1px solid #283743;color:#b3c5d1;font-size:11px}.legend span:before,.dot{content:'';display:inline-block;width:7px;height:7px;margin-right:4px;border-radius:50%;background:var(--c)}.vtools{position:absolute;top:10px;right:10px;display:flex;gap:4px}.tip{position:absolute;bottom:10px;left:12px;color:#9bb4c2;font-size:11px;pointer-events:none}.detail-body{line-height:1.65;overflow-wrap:anywhere;white-space:pre-wrap;margin:0}.details h2{font-size:16px;margin:0}.details h3{font-size:13px;margin:10px 0 3px}.details p{margin:0}.divider{height:1px;background:#2b3a45}.archive{overflow:auto;flex:1;padding:5px 13px}.record{display:block;text-align:left;width:100%;padding:10px 6px;border-bottom:1px solid #2b3844}.record:hover,.record.active{background:#1c2b36}.record small{display:block;color:#98afbd;margin-bottom:4px}.record span{overflow-wrap:anywhere}.error{color:#ffb5a3}.hint{margin:14px;color:#9eb3be}.hide,[hidden]{display:none!important}.status{font-size:12px;color:#a3b4c0}.status.error{color:#ffb5a3}.stats{margin-top:auto;padding-top:10px;border-top:1px solid #293845;line-height:1.7}.fallback{position:absolute;inset:0;overflow:auto;padding:12px;background:#15222c}
+@media(max-width:740px){.top{gap:9px;padding:9px}.workspace{grid-template-columns:140px minmax(100px,1fr);grid-template-rows:minmax(200px,2fr) minmax(90px,1fr)}.details{grid-column:1/-1;border-top:1px solid #33414c;border-left:0}.rail{padding:8px}.sub{padding:8px}.brand{font-size:14px}.status{margin-left:auto}.top select{max-width:33%;margin-left:0}}
+
+#chain{position:absolute;inset:0;overflow:auto;scrollbar-gutter:stable;padding:16px 14px 24px 10px;display:flex;flex-direction:column;align-items:stretch;gap:5px}
+#canvas{position:absolute;inset:0;pointer-events:none;width:100%;height:100%}
+.chainrow{--level:0;--ink:#c89bea;display:flex;gap:12px;align-items:center;flex:none;text-align:left;width:100%;padding:2px 0 2px calc(9px + var(--level)*15px);min-height:47px}
+.chainrow.summary{--level:1;--ink:#67d9bd}.chainrow.episode{--level:2;--ink:#77adeb}.chainrow.message{--level:3;--ink:#efb76d}
+.pin{flex:0 0 9px;height:9px;border-radius:50%;border:2px solid var(--ink)}.webgl .pin{border-color:transparent}
+.cardtext{min-width:0;flex:1;display:grid;gap:3px;background:#172630;border:1px solid #30434d;border-left:2px solid var(--ink);border-radius:6px;padding:8px 11px}
+.cardtext small{color:var(--ink);font-size:11px}.cardtext strong{font-size:13px;font-weight:550;overflow-wrap:anywhere}
+.message .cardtext{background:#14212a}.message .cardtext strong{font-weight:400}.chainrow:hover .cardtext,.chainrow:focus-visible .cardtext{background:#213441}
+.messages{display:flex;flex-direction:column;gap:4px}.toggle{font-size:11px;color:#b6d5e6}
+.load,.empty-msg{margin:3px 0 6px 74px;align-self:flex-start}.empty-msg{font-size:12px;color:#a3b5c3}
+#volumeCanvas{width:100%;height:100%;touch-action:none}
+#sphereLabels{position:absolute;inset:0;pointer-events:none}
+.sphere-label{position:absolute;transform:translateY(0);max-width:min(155px,40%);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;pointer-events:auto;font-size:11px;padding:3px 6px;color:var(--ink);background:#10232ded;border-radius:4px}.sphere-label.chosen{box-shadow:inset 0 0 0 1px var(--ink)}
+#sphereLabels.no-gl{position:absolute;inset:0;padding:20px;display:flex;flex-direction:column;gap:5px;align-items:flex-start;overflow:auto;pointer-events:auto}#sphereLabels.no-gl button{position:static}
+#orbitSurface{position:absolute;inset:0;touch-action:none}.camera-tools{position:absolute;z-index:2;right:8px;top:8px;display:flex;gap:4px}.sphere-label[data-state="selected"]{color:#ffe6a6;box-shadow:inset 0 0 0 1px #e7bc67}.sphere-label[data-state="neighbor"]{background:#203745;color:#e9f5fa}.no-gl .sphere-label[data-state="muted"]{opacity:.3}
+#purpose,#jobFilter{background:#152631;color:#cbdfe7;border:1px solid #39515b;border-radius:6px;padding:6px;font-size:12px}.tabs{flex-wrap:wrap}.tabs button{flex:1 0 auto}.sphere-label[hidden]{display:none!important}#atlasNav{display:flex;align-items:center;gap:8px;padding:6px 12px;background:#14212b}#scope[hidden],#atlasNav[hidden]{display:none}.spacing{white-space:nowrap;color:#a4b8c4;font-size:12px}.spacing select{background:#192a35;color:inherit;border:1px solid #405360;border-radius:5px;padding:4px}.legend:has(.title-toggle){align-items:center;gap:5px;border-block:1px solid #293845}
+.title-toggle{display:inline-flex;align-items:center;gap:5px;font-size:12px;padding:3px 8px;color:#dfebf1;border:1px solid #435663;border-radius:5px;background:#20303a}
+.title-toggle::before{content:'';height:7px;width:7px;border:1px solid var(--c);border-radius:50%;background:var(--c)}
+.title-toggle[aria-pressed=false]{color:#92a3b0;background:transparent;border-color:#30404a}
+.title-toggle[aria-pressed=false]::before{background:transparent}
+.legend .title-caption{color:#a7b9c5;font-weight:500;margin-right:4px}
+.no-gl .sphere-label[data-title-off=true]{font-size:0}.no-gl .sphere-label[data-title-off=true]::before{content:'●';font-size:14px;color:var(--ink)}
+#physicsPanel{display:flex;align-items:center;gap:8px;flex-wrap:wrap;padding:6px 12px;background:#14212b;border-top:1px solid #2c3946;font-size:12px;color:#b8cbd5}
+#physicsPanel[hidden]{display:none}#physicsPanel select{background:#192a35;color:inherit;border:1px solid #405360;border-radius:5px;padding:3px;max-width:125px}#physicsToggle[aria-pressed=true]{color:#a3edd7;border-color:#487667}#physicsPanel label{display:inline-flex;align-items:center;gap:3px;white-space:nowrap}
+#physicsPanel input[type=number]{width:4.1em;font:12px Consolas,monospace;font-variant-numeric:tabular-nums;background:#11202a;color:#c6e6df;border:1px solid #445866;border-radius:4px;padding:4px;cursor:ns-resize;touch-action:none;appearance:textfield}#physicsPanel input::-webkit-inner-spin-button{appearance:none}.dated-link{display:grid;justify-content:start;gap:2px}.node-time{display:block;font:11px/1.45 Consolas,"Microsoft YaHei",monospace;color:#afc2cd;text-align:left;white-space:normal;overflow-wrap:anywhere}.line-controls{display:flex;flex-wrap:wrap;gap:8px;align-items:center;width:100%;border-top:1px solid #32404b;padding-top:5px}.line-controls input[data-own=true]{border-color:#64aa98!important}
+.line-picker{position:relative;white-space:nowrap}
+#lineType::after{content:" ▾"}
+#lineOptions{position:absolute;z-index:20;top:100%;right:0;min-width:max-content;max-height:min(15rem,40vh);overflow:auto;padding:3px;background:#192a35;border:1px solid #405360;border-radius:5px;box-shadow:0 5px 14px #0006}
+#lineOptions [role=option]{cursor:pointer;padding:5px 10px;border-radius:3px}
+#lineOptions [aria-selected=true]{color:#a3edd7}
+#lineOptions .preview{background:#34424b;color:#ffd277}
+.camera-tools{align-items:center;flex-wrap:wrap;justify-content:flex-end;max-width:calc(100% - 16px)}
+.focus-distance{display:inline-flex;align-items:center;gap:4px;color:#c6dbe1;cursor:default}
+#focusDistance{width:4.5em;color:inherit;background:#11202a;border:1px solid #405360;border-radius:4px;padding:2px 3px;font:inherit}
+#ringSettings{position:relative;z-index:5;font-size:12px}#ringSettings summary{cursor:pointer}#ringSettings>div{position:absolute;top:100%;left:0;padding:8px;background:#192a35;border:1px solid #405360;border-radius:5px;display:grid;gap:5px}#ringSettings label{display:flex;gap:5px;align-items:center;justify-content:space-between;white-space:nowrap}#ringSettings input{width:5em}
+[data-source-match=true]{border-left:3px solid #ffd277;background:#273638}#nodeTooltip{position:absolute;z-index:4;pointer-events:none;max-width:min(330px,calc(100% - 12px));max-height:calc(100% - 12px);overflow:hidden;overflow-wrap:anywhere;background:#14232df5;color:#eef5f7;border:1px solid #69838d;border-radius:6px;padding:7px 10px;box-shadow:0 4px 14px #0006;font-size:12px;line-height:1.45}
+#nodeTooltip strong,#nodeTooltip small{display:block}#nodeTooltip small{color:#aec8cf;margin-top:2px;font-size:11px}
+#effectCanvas{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}#effectStatus{position:absolute;bottom:32px;left:12px;background:#11242fed;border:1px solid #6d907e;color:#fff0c4;border-radius:5px;padding:5px 9px;pointer-events:none}
+/* Canvas workspace and panels. The height of advanced controls is independent of the graph. */
+.app{min-height:0}
+.top{min-width:0;padding:7px 13px;gap:12px}
+.top .tabs{flex-wrap:nowrap;min-width:0}
+.top .tabs button{padding:5px 10px;white-space:nowrap}
+.sync-state{margin-left:auto;min-width:0;display:flex;gap:8px;align-items:center;overflow:hidden}
+.sync-state>*{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.top-actions,.view-actions,.settings-quick,.camera-distance{display:flex;align-items:center;gap:5px}
+.tool,.panel-close,.panel-trigger{white-space:nowrap;flex:none}
+.tool:hover,.panel-close:hover{background:#29404c}
+button:focus-visible,summary:focus-visible{outline:2px solid #80e3cc;outline-offset:2px}
+.workspace{position:relative;grid-template-columns:minmax(185px,clamp(185px,17vw,245px)) minmax(0,1fr);grid-template-rows:minmax(0,1fr)}
+.app[data-detail] .workspace{grid-template-columns:clamp(185px,17vw,245px) minmax(0,1fr) clamp(225px,21vw,320px)}
+.app[data-browse-closed] .workspace{grid-template-columns:minmax(0,1fr)}
+.app[data-browse-closed][data-detail] .workspace{grid-template-columns:minmax(0,1fr) clamp(225px,21vw,320px)}
+.rail,.detail-panel{min-width:0;background:#13212a}
+.rail{padding:10px;gap:8px;overflow:hidden}
+.rail-head{display:flex;align-items:center;justify-content:space-between;gap:8px;flex:none}
+.rail-head h2{margin:0;font-size:13px;font-weight:650}
+.panel-close{font-size:19px;line-height:1;border-radius:4px;padding:3px 7px;color:#cedde4}
+.rail .find{flex:none}.find .tool{padding:5px 8px;flex-shrink:0}.find input{flex:1;width:0}
+.rail select{width:100%;min-width:0;border:1px solid #405360;border-radius:6px;background:#172732;color:inherit;padding:5px 7px}
+.rail .list{overflow:auto;min-height:0;gap:2px;flex:1}.rail .row{display:grid;grid-template-columns:minmax(0,1fr);gap:2px;align-items:start;padding:6px 7px}
+.rail .row small{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.stats{padding-top:7px;margin:0;flex:none}.muted,.num,.sub small,.status,.tip{color:#b2c5d0}
+.pane{min-width:0}.sub{min-width:0;min-height:41px;padding:6px 10px;background:#15232e;gap:9px;justify-content:start;flex-wrap:wrap}
+.view-title{min-width:0;display:flex;align-items:baseline;gap:8px;flex:1}.view-title strong{min-width:0;max-width:100%;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.view-title small{white-space:nowrap}.panel-trigger[aria-expanded=true]{background:#213c40;border-color:#4a716f;color:#adf4e0}
+.detail-panel{display:flex;flex-direction:column;min-height:0;overflow:hidden;border-left:1px solid #334652}
+.detail-panel>.rail-head{padding:9px 12px;border-bottom:1px solid #30424b}
+.details{overflow:auto;min-height:0;gap:9px;flex:1;border:0;padding:12px}
+.details h2,.details h3{overflow-wrap:anywhere}.details h2{font-size:17px}.details h3{padding-top:9px;border-top:1px solid #2d404c;color:#c0dfdf}
+.settings-drawer{position:absolute;z-index:9;top:43px;right:8px;width:min(360px,calc(100% - 16px));max-height:calc(100% - 52px);overflow:auto;padding:11px;display:grid;gap:10px;border:1px solid #43616d;border-radius:9px;background:#172731;box-shadow:0 12px 32px #050b1099}
+.settings-quick{flex-wrap:wrap}.settings-section{min-width:0;background:#13212a;border:1px solid #354b56;border-radius:6px}
+.settings-section>summary{padding:8px;cursor:pointer;font-weight:600;color:#d1e4e9;font-size:12px}
+.settings-section #legend,.settings-section #physicsPanel{background:transparent;border:0;padding:5px 8px 10px}
+.settings-section #physicsPanel{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}
+.settings-section #physicsPanel label{justify-content:space-between;min-width:0}
+.settings-section .line-controls{grid-column:1/-1;display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}
+.line-picker,#lineState{grid-column:1/-1}.line-picker #lineOptions{left:0;right:auto}.line-picker{display:flex;align-items:center;justify-content:space-between}
+#atlasNav{display:grid;align-items:stretch;gap:9px;padding:0;background:transparent}
+#atlasNav .spacing,.camera-distance .focus-distance{width:100%;display:flex;justify-content:space-between;align-items:center;color:#cbdee6}
+#ringSettings{z-index:auto}#ringSettings>div{position:static;grid-template-columns:repeat(2,minmax(0,1fr));border:0;background:transparent;padding:5px 8px 10px;gap:9px}
+#ringSettings input{min-width:0;width:4.2em;color:#d0e6e5;border:1px solid #47606b;background:#11202a;border-radius:4px;padding:3px}
+.camera-tools{top:auto;bottom:9px;right:9px;gap:4px;padding:4px;border:1px solid #39535f;border-radius:8px;background:#10212de8}
+.camera-tools .tool{border:0;background:transparent}.camera-tools .tool:hover{background:#29404c}.tip{bottom:15px;left:10px}
+@media(max-width:980px){
+ .app[data-detail] .workspace{grid-template-columns:clamp(168px,19vw,200px) minmax(0,1fr)}
+ .app[data-browse-closed][data-detail] .workspace{grid-template-columns:minmax(0,1fr)}
+ .detail-panel{position:absolute;right:0;top:0;bottom:0;z-index:8;width:min(300px,86%);box-shadow:-8px 0 20px #050b1066}
+}
+@media(max-width:740px){
+ .workspace,.app[data-detail] .workspace,.app[data-browse-closed] .workspace,.app[data-browse-closed][data-detail] .workspace{grid-template-columns:minmax(0,1fr);grid-template-rows:minmax(0,1fr)}
+ .rail{position:absolute;left:0;top:0;bottom:0;z-index:8;width:min(285px,86%);box-shadow:8px 0 20px #050b1066}
+ .detail-panel{top:auto;width:100%;height:min(260px,45%);border-left:0;border-top:1px solid #49606b}
+ .top{padding:6px 8px;gap:6px;flex-wrap:wrap}.top .brand{font-size:14px}.top .tabs button{padding:5px 7px}.top-actions{margin-left:auto}
+ .sync-state{order:4;flex:1 0 100%;height:15px;margin:0}.sync-state .status{margin-left:0}
+ .sub{padding:5px 7px;gap:5px;flex-wrap:nowrap}.view-title{align-items:start;flex-flow:column;gap:0}.view-title small{font-size:10px}
+ .view-actions{gap:3px}.view-actions .tool,.panel-trigger{padding:4px 6px}.settings-drawer{right:5px;top:43px}
+ .tip{display:none}
+}
+
+.file-path{width:100%;min-height:3.4em;resize:vertical;padding:7px 8px;background:#0c1720;color:#deefe8;border:1px solid #3c5563;border-radius:5px;font:12px/1.5 Consolas,monospace;overflow-wrap:anywhere}
+@media(max-width:430px){
+ .top{display:grid;grid-template-columns:auto minmax(0,1fr) auto;grid-template-areas:"brand tabs actions" "status status status";gap:3px 6px}
+ .top .brand{grid-area:brand;gap:5px;font-size:13px}
+ .top .tabs{grid-area:tabs;justify-self:start}.top .tabs button{padding:4px;font-size:11px}
+ .top .top-actions{grid-area:actions;gap:3px}.top .top-actions .tool{padding:4px 5px;font-size:11px}
+ .sync-state{grid-area:status;order:0;height:14px}
+ .sub{min-height:35px}.view-title strong{font-size:13px}
+}
+.impression-card{border-left:2px solid #ab788b;padding:4px 8px;background:#17232c;border-radius:0 4px 4px 0}
+.impression-card summary{cursor:pointer;color:#f3c1d1;overflow-wrap:anywhere}
+.impression-card .row{width:100%;margin-top:5px}
+</style>
+
+<div class="app" id="graphApp">
+<header class="top">
+  <div class="brand"><i aria-hidden="true"></i>记忆链</div>
+  <div class="tabs" role="tablist"><button id="tabAll" role="tab">总览</button><button id="tabTree" role="tab" aria-selected="true">事件链</button><button id="tabSongs" role="tab">歌曲</button><button id="tabHistory" role="tab" aria-selected="false">原文</button></div>
+  <div class="sync-state"><span class="status" id="status" aria-live="polite">读取中…</span><small id="settingsSaveState" class="muted" role="status"></small></div>
+  <div class="top-actions"><button id="viewDream" class="tool" type="button">最近梦境</button><button id="refresh" class="tool" type="button">刷新</button></div>
+</header>
+<div class="workspace">
+  <aside class="rail" id="browsePanel" aria-label="检索与目录">
+    <div class="rail-head"><h2>检索</h2><button id="closeBrowse" class="panel-close" type="button" aria-label="收起检索">×</button></div>
+    <select id="scope" aria-label="选择会话"></select><form class="find" id="find"><input id="query" placeholder="筛选话题" aria-label="搜索"><button class="tool">查找</button></form><select id="purpose" aria-label="事件筛选"><option value="">全部事件</option><option value="social">日常聊天</option><option value="testing">功能测试</option><option value="change">有人格变化</option></select><select id="jobFilter" aria-label="歌曲状态" hidden><option value="">全部主任务</option><option value="failed">生成失败</option><option value="success">生成成功</option><option value="interrupted">中断</option><option value="sent">确认已发</option><option value="unconfirmed">投递未确认</option><option value="parts">分段子任务</option></select>
+    <div id="list" class="list"></div><div class="pager" id="topicPager"></div><div class="stats muted" id="stats"></div>
+  </aside>
+  <section class="pane">
+    <div class="sub">
+      <button id="browseToggle" type="button" class="tool panel-trigger" aria-controls="browsePanel" aria-expanded="true">检索</button>
+      <div class="view-title"><strong id="title">话题</strong><small id="size"></small></div>
+      <div class="view-actions"><button id="editGraph" type="button" class="tool" aria-pressed="false" hidden>进入编辑</button><button id="addGraphNode" type="button" class="tool" hidden>新增节点</button><button id="settingsToggle" type="button" class="tool panel-trigger" aria-controls="viewSettings" aria-expanded="false">视图设置</button>
+        <button id="detailToggle" type="button" class="tool panel-trigger" aria-controls="detailPanel" aria-expanded="false">详情</button></div>
+    </div>
+    <section id="viewSettings" class="settings-drawer" aria-label="视图设置" hidden>
+      <div class="rail-head"><h2>视图设置</h2><button id="closeSettings" class="panel-close" type="button" aria-label="关闭视图设置">×</button></div>
+      <div class="settings-quick"><button type="button" class="tool" id="viewDefaults" title="恢复所有视图设置，包括物理参数、线型、层高和标题显隐">回到默认</button><button type="button" class="tool" id="physicsToggle" aria-pressed="true">物理：开</button><button id="previewEffects" class="tool" title="在当前图上演示节点扩散和沿线光点">预览动效</button></div>
+      <details class="settings-section"><summary>图层标题</summary><div class="legend" id="legend"></div></details>
+      <details class="settings-section"><summary>节点与连线物理</summary><div id="physicsPanel" role="group" aria-label="节点物理"><label>图层 <select id="physicsLayer" aria-label="选择物理图层"></select></label><label>最低 <input type="number" id="floorY" step="0.1" aria-label="最低高度"></label><label>最高 <input type="number" id="ceilingY" step="0.1" aria-label="最高高度"></label><label>球作用半径 <input type="number" id="forceRange" min="0" max="1000" step="0.5" value="6" aria-label="作用半径"></label><label>球斥力 <input type="number" id="nodeRepel" min="0" max="5" step="0.1" value="1" aria-label="球斥力"></label><label>轮重力 <input type="number" id="turnGravity" min="0" max="5" step="0.1" value="1" aria-label="对话轮重力"></label><div class="line-controls"><div class="line-picker">线型 <button id="lineType" class="tool" type="button" role="combobox" aria-label="选择线的类型" aria-haspopup="listbox" aria-expanded="false" aria-controls="lineOptions" disabled>默认（所有线型）</button><div id="lineOptions" role="listbox" aria-label="线型" hidden></div></div><label>线作用半径 <input type="number" id="lineRange" min="0" max="1000" step="0.5" aria-label="线作用半径"></label><label title="超过此长度的已连接节点会弹性回拉">线长软上限 <input type="number" id="linkMax" min="0.1" max="1000" step="0.1" value="4" aria-label="线长软上限"></label><label>线拉力 <input type="number" id="springPull" min="0" max="5" step="0.1" value="1" aria-label="线拉力"></label><label>超长回弹 <input type="number" id="linkElastic" min="0" max="5" step="0.1" aria-label="超长回弹强度"></label><button type="button" class="tool" id="lineInherit">恢复继承</button><small id="lineState" class="muted"></small></div></div></details>
+      <div id="atlasNav" hidden><label class="spacing">事件间距 <select id="atlasSpacing" aria-label="事件标题最小间距"><option value="compact">紧凑</option><option value="normal" selected>适中</option><option value="loose">宽松</option></select></label><details id="ringSettings" class="settings-section"><summary>知识外圈范围</summary><div><label>中空直径 <input id="ringInner" type="number" min="0" step="0.1"></label><label>整体直径 <input id="ringOuter" type="number" min="2" step="0.1"></label><label>厚度 <input id="ringThickness" type="number" min="1" step="0.1"></label><label>高度 <input id="ringHeight" type="number" min="1" step="0.1"></label></div></details></div>
+      <div class="camera-distance"><label class="tool focus-distance" title="数值越大，聚焦时看到的范围越广">聚焦距离 <input id="focusDistance" type="number" min="2" max="100" step="0.1"></label></div>
+    </section>
+    <div id="volume" class="canvasbox"><div id="orbitSurface"><canvas id="volumeCanvas" tabindex="0" aria-label="可旋转的三维会话事件树"></canvas><canvas id="effectCanvas" aria-hidden="true"></canvas><div id="sphereLabels"></div><div id="nodeTooltip" role="tooltip" hidden><strong></strong><small></small></div></div><div class="camera-tools" role="group" aria-label="相机操作"><button id="atlasFit" class="tool" type="button">全图</button><button id="cameraBack" class="tool" disabled>返回视角</button><button id="cameraFocus" class="tool" disabled>聚焦所选</button><button id="cameraReset" class="tool">复位视角</button></div><small id="effectStatus" role="status" hidden></small><div class="tip">拖球移动 · 拖空白旋转 · 右拖平移 · 滚轮缩放</div></div>
+    <div class="archive" id="archive" hidden></div><div class="pager" id="graphPager"></div>
+  </section>
+  <aside class="detail-panel" id="detailPanel" aria-label="节点详情" hidden>
+    <div class="rail-head"><h2>节点详情</h2><button id="closeDetail" class="panel-close" type="button" aria-label="收起详情">×</button></div>
+    <div class="details" id="details" aria-live="polite"><p class="muted">点选节点查看详情。</p></div>
+  </aside>
+</div></div>
+<dialog id="graphEditor" aria-labelledby="editHeading">
+ <form id="editForm"><header><h2 id="editHeading">编辑记忆图</h2><button id="editCancel" class="tool" type="button">关闭</button></header>
+ <p class="muted">手工新增的节点可在所有 QQ 私聊中检索。连线按编辑后的图读取，聊天原文仍按会话权限查看。</p><label class="graph-field"><span>操作</span><select id="editMode" aria-label="编辑操作"></select></label>
+ <section id="editFields"></section><p role="status" id="editMessage"></p>
+ <footer><button class="tool" type="submit" id="editSave">保存</button></footer></form>
+</dialog>
+<style>
+#graphEditor{width:min(440px,88vw);max-height:85vh;overflow:auto;border:1px solid #46606a;border-radius:12px;color:#dbe9ed;background:#14232c;padding:20px;box-shadow:0 16px 64px #000a}
+#graphEditor::backdrop{background:#060d13ac}#editForm>header,#editForm>footer{display:flex;align-items:center;justify-content:space-between}
+#editHeading{font-size:18px;margin:0}#editForm>footer{justify-content:flex-end}#editFields,.graph-field{display:grid;gap:6px}
+.graph-field{margin:12px 0;color:#a9c2ca;font-size:13px}.graph-field :is(input,select,textarea){box-sizing:border-box;width:100%;font:inherit;color:#e5eff1;background:#0e1b23;border:1px solid #435c68;border-radius:6px;padding:8px}
+.edit-source{overflow-wrap:anywhere}.edit-links{display:grid;gap:7px;max-height:36vh;overflow:auto}.edit-links label{display:flex;align-items:baseline;gap:8px;overflow-wrap:anywhere}
+#editMessage{min-height:1.2em;font-size:12px;color:#e9c09e}#editSave{color:#0d2625;background:#81dec7}.edit-buttons{display:flex;gap:6px;flex-wrap:wrap}
+#editGraph[aria-pressed=true]{border-color:#75cbb7;color:#a4f4df}#addGraphNode{color:#a4f4df}.view-actions{flex-wrap:wrap}
+</style>

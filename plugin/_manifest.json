@@ -1,0 +1,40 @@
+{
+  "manifest_version": 2,
+  "id": "github.brxym.memory-weave",
+  "version": "1.0.1",
+  "name": "会话记忆网",
+  "description": "基于 SurrealDB 的会话事件链、原文检索、历史关联与人格反思。",
+  "plugin_type": "data",
+  "author": {
+    "name": "BRXYM",
+    "url": "https://github.com/BRXYM"
+  },
+  "license": "MIT",
+  "urls": {
+    "repository": "https://github.com/BRXYM/maibot-memory-weave",
+    "issues": "https://github.com/BRXYM/maibot-memory-weave/issues"
+  },
+  "host_application": {
+    "min_version": "1.4.8",
+    "max_version": "1.4.99"
+  },
+  "sdk": {
+    "min_version": "2.23.0",
+    "max_version": "2.99.99"
+  },
+  "capabilities": [
+    "chat.get_private_streams",
+    "message.get_recent",
+    "personality.get_current",
+    "api.call",
+    "llm.generate",
+    "webui.notify"
+  ],
+  "dependencies": [],
+  "i18n": {
+    "default_locale": "zh-CN",
+    "supported_locales": [
+      "zh-CN"
+    ]
+  }
+}
